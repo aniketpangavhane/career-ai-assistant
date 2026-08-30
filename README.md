@@ -1,80 +1,84 @@
-# NextStep Career AI
+# Career AI Assistant
 
-> AI-powered career platform for resume analysis, job role prediction, and personalized career roadmaps.
+AI-powered career guidance platform for resume analysis, job matching, skill gap detection, and personalized career recommendations.
 
-**Live Demo:** https://next-step-career-ai-c5t5.vercel.app/
+## Live Demo
 
-**GitHub:** https://github.com/adrian-25/Next-Step-Career-AI
+- Vercel: https://career-ai-assistant-r9i60arhn-anikets-projects-80b57e5d.vercel.app
+- GitHub: https://github.com/aniketpangavhane/career-ai-assistant
 
----
+## Overview
 
-## What It Does
+Career AI Assistant helps users:
 
-- Analyzes resumes using NLP and ML to extract skills and predict job roles
-- Scores resumes across Skills, Projects, Experience, and Education
-- Generates personalized career roadmaps based on skill gaps
-- Matches resumes against job descriptions
-- Full-text search across resume database
-- AI career chatbot and mentor features
+- analyze resumes using AI and ML
+- detect missing skills and career gaps
+- match profiles against job opportunities
+- generate tailored career roadmaps
+- explore AI-powered career guidance and recommendations
 
----
+This project combines a polished React frontend with a Python FastAPI backend and Supabase-powered data services.
+
+## Key Features
+
+- Resume scoring and insight generation
+- Role prediction and skill extraction
+- Skill gap analysis and career roadmap planning
+- Job matching and recommendations
+- AI mentor and chatbot experience
+- Modern SaaS interface with motion-rich UX
+- Vercel-ready frontend deployment
 
 ## Tech Stack
 
-| Layer    | Technology                                      |
-|----------|-------------------------------------------------|
-| Frontend | React 18, Vite, TypeScript, Tailwind CSS        |
-| UI       | shadcn/ui, Recharts, Framer Motion              |
-| Backend  | FastAPI (Python 3.11)                           |
-| ML       | scikit-learn, TF-IDF, Naive Bayes, Fuzzy Logic  |
-| Database | PostgreSQL 15 (Supabase)                        |
-| Auth     | Supabase Auth + JWT                             |
-| Deploy   | Vercel (frontend) + Railway (backend)           |
-| CI/CD    | GitHub Actions                                  |
-
----
-
-## ML Pipeline
-
-Resume text → Skill extraction → TF-IDF vectorization → Naive Bayes role prediction → Fuzzy skill matching → Weighted scoring
-
-Final score = 0.7 × ML score + 0.3 × Fuzzy score
-
----
+- Frontend: React, TypeScript, Vite, Tailwind CSS
+- UI: shadcn/ui, Framer Motion, Recharts
+- Backend: FastAPI, Python
+- AI/ML: TF-IDF, Naive Bayes, fuzzy matching, resume parsing
+- Database/Auth: Supabase
+- Deployment: Vercel
 
 ## Project Structure
 
-```
-├── src/
-│   ├── ai/          # ML models, fuzzy logic, resume parser, skill analyzer
-│   ├── data/        # Job roles dataset, learning resources, skill definitions
-│   ├── pages/       # 17 page components
-│   ├── services/    # Supabase + FastAPI API layer
-│   ├── components/  # Reusable UI components
-│   └── hooks/       # Custom React hooks
+```bash
+.
 ├── backend/
-│   ├── main.py      # FastAPI app
-│   ├── ml/          # Python ML analyzer and parsers
-│   ├── routers/     # resume, match, search, analytics, auth
-│   └── Dockerfile
+│   ├── main.py
+│   ├── ml/
+│   ├── routers/
+│   └── requirements.txt
+├── src/
+│   ├── ai/
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   └── hooks/
 ├── supabase/
-│   └── migrations/  # 17 SQL migration files
-└── .github/
-    └── workflows/   # CI/CD pipelines
+│   └── migrations/
+├── public/
+├── scripts/
+├── .env.example
+├── package.json
+├── vercel.json
+├── README.md
+└── vite.config.ts
 ```
-
----
 
 ## Getting Started
 
-### Frontend
+### 1) Install frontend dependencies
 
 ```bash
 npm install
+```
+
+### 2) Run locally
+
+```bash
 npm run dev
 ```
 
-### Backend
+### 3) Run backend locally
 
 ```bash
 cd backend
@@ -82,37 +86,32 @@ pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
-The API can start in ML-only mode without PostgreSQL. In that mode, `/health`,
-authentication, job matching, and resume analysis work; persistent history,
-search, analytics, and backups return `503` until a database is configured.
+## Environment Variables
 
-For database-backed features, copy `backend/.env.example` to `backend/.env`,
-set `DATABASE_URL` to a running PostgreSQL or Supabase connection, and apply
-the SQL migrations in `supabase/migrations/`. Set `DATABASE_REQUIRED=true` to
-make the service fail fast if the configured database cannot be reached.
+Copy the example file and add your own values:
 
-### Environment Variables
-
-Copy `.env.example` to `.env` and fill in your values:
-
-```
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_anon_key
-VITE_API_URL=http://localhost:8000/api
+```bash
+copy .env.example .env
 ```
 
----
+Example:
 
-## Author
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+VITE_PREMIUM_UI=true
+```
 
-**Adrian Dsouza** — BTech Computer Engineering, VIT Mumbai
+> Keep real secrets in Vercel environment variables, not in committed files.
 
-- Portfolio: https://adrianportfolio-tau.vercel.app
-- GitHub: https://github.com/adrian-25
-- LinkedIn: https://www.linkedin.com/in/adriandsouza-aiml
+## Deployment
 
----
+This project is configured for deployment on Vercel.
 
 ## License
 
 MIT
+
+## Author
+
+Built as a portfolio-ready AI career platform project.
